@@ -19,7 +19,10 @@ ScriptsOnlyBuild:
     - Photon.Pun.Demo.PunBasics.PlayerUI
     - Photon.Pun.Demo.SlotRacer.PlayerControl
     - Photon.Pun.Demo.SlotRacer.Utils.SplineWalker
+    PhotonUnityNetworking.Editor.dll:
+    - Photon.Pun.PunSceneSettings
     PhotonUnityNetworking.dll:
+    - Photon.Pun.PhotonView
     - Photon.Pun.ServerSettings
     Unity.Rider.Editor.dll:
     - Packages.Rider.Editor.UnitTesting.CallbackData
@@ -55,6 +58,7 @@ ScriptsOnlyBuild:
     - UnityEngine.EventSystems.StandaloneInputModule
     - UnityEngine.UI.Button
     - UnityEngine.UI.CanvasScaler
+    - UnityEngine.UI.ContentSizeFitter
     - UnityEngine.UI.GraphicRaycaster
     - UnityEngine.UI.Image
     - UnityEngine.UI.LayoutElement
@@ -113,10 +117,13 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: JoinLobby
+    methodName: QuitGame
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonReturnLobby
+    methodName: Connect
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: DisConnect
@@ -125,28 +132,31 @@ ScriptsOnlyBuild:
     methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonSetNickName
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: QuitGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: OpenRoomBroswer
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: Connect
+    methodName: Send
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: CreateRoomPanel
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: OpenRoomBroswer
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: CreateRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonReturnLobby
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: JoinLobby
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonSetNickName
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonStartGame
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -215,6 +225,8 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 3224}
     - Class: 114
+      Script: {instanceID: 3376}
+    - Class: 114
       Script: {instanceID: 3940}
     - Class: 114
       Script: {instanceID: 3944}
@@ -255,17 +267,17 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 6888}
     - Class: 114
-      Script: {instanceID: 7398}
+      Script: {instanceID: 7002}
     - Class: 114
-      Script: {instanceID: 7402}
+      Script: {instanceID: 7400}
     - Class: 114
-      Script: {instanceID: 7750}
+      Script: {instanceID: 7404}
     - Class: 114
-      Script: {instanceID: 7874}
+      Script: {instanceID: 7752}
     - Class: 114
-      Script: {instanceID: 8172}
+      Script: {instanceID: 7876}
     - Class: 114
-      Script: {instanceID: 36080}
+      Script: {instanceID: 8174}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -295,6 +307,31 @@ ScriptsOnlyBuild:
     - Class: 224
       Script: {instanceID: 0}
     - Class: 225
+      Script: {instanceID: 0}
+    Assets/Photon/Scenes/Photon MainGame.unity:
+    - Class: 1
+      Script: {instanceID: 0}
+    - Class: 4
+      Script: {instanceID: 0}
+    - Class: 20
+      Script: {instanceID: 0}
+    - Class: 21
+      Script: {instanceID: 0}
+    - Class: 28
+      Script: {instanceID: 0}
+    - Class: 48
+      Script: {instanceID: 0}
+    - Class: 81
+      Script: {instanceID: 0}
+    - Class: 89
+      Script: {instanceID: 0}
+    - Class: 104
+      Script: {instanceID: 0}
+    - Class: 108
+      Script: {instanceID: 0}
+    - Class: 157
+      Script: {instanceID: 0}
+    - Class: 196
       Script: {instanceID: 0}
   scriptHashData:
   - hash:
@@ -725,7 +762,7 @@ ScriptsOnlyBuild:
     className: ToggleGroup
   - hash:
       serializedVersion: 2
-      Hash: 2f88cac650984e8295da63bd796e7fcb
+      Hash: bbf0ae12451819de7e852ed233b3fd42
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: Launcher
@@ -1673,6 +1710,12 @@ ScriptsOnlyBuild:
     className: UnityOnScrollRectValueChangedMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 967fcc63e63219055619377380f6dc11
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: RoomButtonInfo
+  - hash:
+      serializedVersion: 2
       Hash: 1c8b3608ad1be4ff7b7e6bf77bff63e9
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.Cockpit
@@ -2007,13 +2050,8 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: UnityOnSliderValueChangedMessageListener
-  - hash:
-      serializedVersion: 2
-      Hash: 967fcc63e63219055619377380f6dc11
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: RoomButtonInfo
   platform: 19
   scenePathNames:
   - Assets/Photon/Scenes/Photon Lobby.unity
+  - Assets/Photon/Scenes/Photon MainGame.unity
   playerPath: C:/Users/mom11/OneDrive/Desktop/Photon/PhotonNetworkGame/Photon Network.exe

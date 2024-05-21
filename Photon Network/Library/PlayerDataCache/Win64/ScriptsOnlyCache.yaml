@@ -1,8 +1,12 @@
 ScriptsOnlyBuild:
   usedScripts:
+    Assembly-CSharp:
+    - PlayerController
     Assembly-CSharp.dll:
     - Launcher
+    - PlayerController
     - RoomButtonInfo
+    - SpawnPlayer
     PhotonUnityNetworking:
     - Photon.Pun.PhotonAnimatorView
     - Photon.Pun.PhotonRigidbodyView
@@ -22,6 +26,7 @@ ScriptsOnlyBuild:
     PhotonUnityNetworking.Editor.dll:
     - Photon.Pun.PunSceneSettings
     PhotonUnityNetworking.dll:
+    - Photon.Pun.PhotonTransformView
     - Photon.Pun.PhotonView
     - Photon.Pun.ServerSettings
     Unity.Rider.Editor.dll:
@@ -117,46 +122,46 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: QuitGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: Connect
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: DisConnect
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: Send
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
     methodName: CreateRoomPanel
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: OpenRoomBroswer
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonJoinRandomRoom
+    methodName: CreateRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: CreateRoom
+    methodName: ButtonLeaveRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonReturnLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
+    methodName: Send
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
     methodName: JoinLobby
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: DisConnect
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonStartGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: QuitGame
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonSetNickName
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonStartGame
+    methodName: ButtonLeaveRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: Connect
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -278,6 +283,8 @@ ScriptsOnlyBuild:
       Script: {instanceID: 7876}
     - Class: 114
       Script: {instanceID: 8174}
+    - Class: 114
+      Script: {instanceID: 40648}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -317,9 +324,21 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 21
       Script: {instanceID: 0}
+    - Class: 23
+      Script: {instanceID: 0}
     - Class: 28
       Script: {instanceID: 0}
+    - Class: 33
+      Script: {instanceID: 0}
+    - Class: 43
+      Script: {instanceID: 0}
     - Class: 48
+      Script: {instanceID: 0}
+    - Class: 54
+      Script: {instanceID: 0}
+    - Class: 64
+      Script: {instanceID: 0}
+    - Class: 65
       Script: {instanceID: 0}
     - Class: 81
       Script: {instanceID: 0}
@@ -328,6 +347,18 @@ ScriptsOnlyBuild:
     - Class: 104
       Script: {instanceID: 0}
     - Class: 108
+      Script: {instanceID: 0}
+    - Class: 114
+      Script: {instanceID: 3108}
+    - Class: 114
+      Script: {instanceID: 7752}
+    - Class: 114
+      Script: {instanceID: 24318}
+    - Class: 114
+      Script: {instanceID: 40648}
+    - Class: 115
+      Script: {instanceID: 0}
+    - Class: 136
       Script: {instanceID: 0}
     - Class: 157
       Script: {instanceID: 0}
@@ -2050,6 +2081,18 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: UnityOnSliderValueChangedMessageListener
+  - hash:
+      serializedVersion: 2
+      Hash: 99e2376f629dffe99d32b2ad24f247f0
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: SpawnPlayer
+  - hash:
+      serializedVersion: 2
+      Hash: c51cf33ad7e97a0e576d5c11a6bc6efe
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: PlayerController
   platform: 19
   scenePathNames:
   - Assets/Photon/Scenes/Photon Lobby.unity

@@ -1,5 +1,5 @@
 sceneSetups:
-- path: Assets/Photon/Scenes/Photon Lobby.unity
+- path: Assets/Photon/Scenes/Photon MainGame.unity
   isLoaded: 1
   isActive: 1
   isSubScene: 0

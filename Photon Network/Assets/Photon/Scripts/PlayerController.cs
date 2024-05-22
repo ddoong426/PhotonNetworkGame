@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
 
     [Header("Photon Components")]
     PhotonView PV;                                 // PV객체를 이용하여 인스턴스된 오브젝트의 소유권 확인
-    public GameObject forward;
+    public GameObject HiddenObject;                // 1인칭 시점에서 숨기고 싶은 오브젝트
 
     private void Awake()
     {
@@ -49,10 +49,12 @@ public class PlayerController : MonoBehaviourPunCallbacks
         if (!photonView.IsMine) // 내 플레이어가 아니면 카메라를 비활성화
         {
             cam.gameObject.SetActive(false);
-            forward.layer = 0;
+            if (HiddenObject != null)
+            HiddenObject.layer = 0;
         }
     }
 
+    // 컴퓨터마다 프레임을 생성하는 성능이 다르기 때문에 Time.deltaTime으로 컴퓨터간의 같은 시간에 같은 횟수를 보장
     void Update()
     {
         if (photonView.IsMine)
@@ -62,10 +64,16 @@ public class PlayerController : MonoBehaviourPunCallbacks
             // 플레이어 인풋
             HandleInput();
             HandleView();
-            // Rigidbody AddForce(관성의 힘을 제어해주는 함수) - moveSpeed 만큼만 움직임
-            Move();
-            LimitSpeed();
+
+            PlayerAttack();
         }
+    }
+
+    private void FixedUpdate()
+    {
+        // Rigidbody AddForce(관성의 힘을 제어해주는 함수) - moveSpeed 만큼만 움직임
+        Move();
+        LimitSpeed();
     }
 
     private void HandleInput()
@@ -133,12 +141,31 @@ public class PlayerController : MonoBehaviourPunCallbacks
     private void CheckCollider()
     {
         // Physics
-        isGrounded = Physics.Raycast(transform.position, -transform.up, groundLayer);
+        isGrounded = Physics.Raycast(transform.position, -transform.up, groundCheckDistance, groundLayer);
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, -transform.up * groundCheckDistance);
+        Gizmos.DrawLine(transform.position, transform.position + (-transform.up * groundCheckDistance));
+        // 에디터 실행해서. DrawLine 땅에 닿는 길이를 설정    
     }
+
+    #region Player Attack
+
+    private void PlayerAttack()
+    {
+        Shoot();
+    }
+
+    private void Shoot()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 100f);
+
+            Debug.Log($"충돌한 오브젝트의 이름 {hit.collider.gameObject.name}");
+        }
+    }
+    #endregion
 }

@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
         {
             cam.gameObject.SetActive(false);
             if (HiddenObject != null)
-            HiddenObject.layer = 0;
+                HiddenObject.layer = 0;
         }
     }
 
@@ -111,7 +111,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
         // Rigidbody.Velocity : 현재 Rigidbody 객체의 속도
         // Rigidbody.velocity 현재 캐릭터의 속도, 방향을 즉시 변경시킨다. 비현실적인 움직임으로 보일 수 있다.
         Vector3 currentSpeed = new Vector3(rigidbody.velocity.x, 0, rigidbody.velocity.z);
-    
+
         if (currentSpeed.magnitude > moveSpeed)
         {
             Vector3 limitSpeed = currentSpeed.normalized * moveSpeed;
@@ -127,7 +127,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
     private void ButtonJump()
     {
         // 조건문 : 키 입력 + 현재 상태 땅인지 아닌지
-        if(Input.GetKey(JumpKeyCode) && isGrounded)
+        if (Input.GetKey(JumpKeyCode) && isGrounded)
             Jump();
     }
 
@@ -144,28 +144,65 @@ public class PlayerController : MonoBehaviourPunCallbacks
         isGrounded = Physics.Raycast(transform.position, -transform.up, groundCheckDistance, groundLayer);
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, transform.position + (-transform.up * groundCheckDistance));
-        // 에디터 실행해서. DrawLine 땅에 닿는 길이를 설정    
-    }
 
     #region Player Attack
+    public GameObject bulletImpact; // 플레이어의 공격의 피격 효과 인스턴스
+    public float shootDistance = 10f;
+    public float fireCoolTime = 0.1f;
+    private float fireCounter;
 
     private void PlayerAttack()
     {
-        Shoot();
+        InputAttack();
     }
 
-    private void Shoot()
+    private void InputAttack()
     {
+        fireCounter -= Time.deltaTime;
+
         if (Input.GetMouseButtonDown(0))
         {
-            Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 100f);
-
-            Debug.Log($"충돌한 오브젝트의 이름 {hit.collider.gameObject.name}");
+            if (fireCounter <= 0)
+            Shoot();
         }
     }
+
+    private void InitializeAttackInfo()
+    {
+        fireCounter = fireCoolTime;
+    }
+
+    // 들여 쓰기를 ctrl + K + D
+    private void Shoot()
+    {
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, shootDistance))
+        {
+            // Raycast가 hit한 지점에 object가 생성된다.
+            GameObject bulletObject = Instantiate(bulletImpact, hit.point + (hit.normal * 0.002f), Quaternion.LookRotation(hit.normal, Vector3.up));
+
+            // 일정 시간 후에 인스턴스한 오브젝트를 파괴한다.
+            Destroy(bulletObject, 0.5f);
+        }
+
+        // Debug.Log($"충돌한 오브젝트의 이름 {hit.collider.gameObject.name}");  // raycasthit에 의해 충돌한 지점에 collider가 있으면 반환해주는 코드
+        Debug.Log($"충돌한 지점의 Vector3를 반환한다 : {hit.point}");          // Raycast에 의해서 감지된 위치를 반환
+        Debug.Log($"카메라와 충돌한 지점 사이의 거리를 반환 : {hit.distance}");  // 두 벡터의 차이
+        Debug.Log($"충돌한 오브젝트의 법선(normal)을 반환 : {hit.normal}");  // cam- 충돌한 평면의 외적
+
+        // 사격이 끝날 때, 사격 쿨타임을 리셋
+        fireCounter = fireCoolTime;
+    }
     #endregion
+
+    private void OnDrawGizmos()
+    {
+        // 땅과 충돌을 하는지 보기 위한 Gizmo 함수
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(transform.position, transform.position + (-transform.up * groundCheckDistance));
+        // 에디터 실행해서. DrawLine 땅에 닿는 길이를 설정    
+
+        // 플레이어의 사격 범위를 파악하기 위한 Gizmo 함수
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(cam.transform.position, cam.transform.forward * shootDistance);
+    }
 }

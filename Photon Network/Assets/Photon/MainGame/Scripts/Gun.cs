@@ -5,6 +5,6 @@ using UnityEngine;
 public class Gun : MonoBehaviour
 {
     public bool isAutomatic;
-    public float fireCoolTime = .1f, heatPerShot = 1f;
+    public float fireCoolTime;
     public GameObject MuzzleFlash;
 }

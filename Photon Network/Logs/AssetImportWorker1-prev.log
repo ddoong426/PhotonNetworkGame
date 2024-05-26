@@ -15,7 +15,7 @@ C:/Users/mom11/OneDrive/Desktop/Photon/PhotonNetworkGame/Photon Network
 -logFile
 Logs/AssetImportWorker1.log
 -srvPort
-53190
+61085
 Successfully changed project path to: C:/Users/mom11/OneDrive/Desktop/Photon/PhotonNetworkGame/Photon Network
 C:/Users/mom11/OneDrive/Desktop/Photon/PhotonNetworkGame/Photon Network
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
@@ -49,12 +49,12 @@ C:/Users/mom11/OneDrive/Desktop/Photon/PhotonNetworkGame/Photon Network
     "memorysetup-temp-allocator-size-cloud-worker=32768"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [41096] Host "[IP] 192.168.55.25 [Port] 0 [Flags] 2 [Guid] 3391311056 [EditorId] 3391311056 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-2ISTB32) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [9052] Host "[IP] 192.168.55.25 [Port] 0 [Flags] 2 [Guid] 962377551 [EditorId] 962377551 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-2ISTB32) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
 
-Player connection [41096] Host "[IP] 192.168.55.25 [Port] 0 [Flags] 2 [Guid] 3391311056 [EditorId] 3391311056 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-2ISTB32) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [9052] Host "[IP] 192.168.55.25 [Port] 0 [Flags] 2 [Guid] 962377551 [EditorId] 962377551 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-2ISTB32) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
 
 [Physics::Module] Initialized MultithreadedJobDispatcher with 19 workers.
-Refreshing native plugins compatible for Editor in 6.07 ms, found 3 plugins.
+Refreshing native plugins compatible for Editor in 5.24 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 2022.3.14f1 (eff2de9070d8)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/Resources/UnitySubsystems
@@ -70,44 +70,44 @@ Initialize mono
 Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/Managed'
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56092
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56224
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.003595 seconds.
-- Loaded All Assemblies, in  0.207 seconds
+Registered in 0.003784 seconds.
+- Loaded All Assemblies, in  0.224 seconds
 Native extension for WindowsStandalone target not found
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.163 seconds
-Domain Reload Profiling: 369ms
-	BeginReloadAssembly (64ms)
+- Finished resetting the current domain, in  0.180 seconds
+Domain Reload Profiling: 403ms
+	BeginReloadAssembly (74ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
 		CreateAndSetChildDomain (0ms)
-	RebuildCommonClasses (19ms)
+	RebuildCommonClasses (21ms)
 	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (37ms)
-	LoadAllAssembliesAndSetupDomain (79ms)
-		LoadAssemblies (63ms)
+	initialDomainReloadingComplete (34ms)
+	LoadAllAssembliesAndSetupDomain (87ms)
+		LoadAssemblies (73ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (77ms)
-			TypeCache.Refresh (76ms)
-				TypeCache.ScanAssembly (68ms)
+		AnalyzeDomain (85ms)
+			TypeCache.Refresh (84ms)
+				TypeCache.ScanAssembly (76ms)
 			ScanForSourceGeneratedMonoScriptInfo (0ms)
 			ResolveRequiredComponents (0ms)
-	FinalizeReload (163ms)
+	FinalizeReload (181ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (130ms)
+		SetupLoadedEditorAssemblies (137ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (5ms)
+			InitializePlatformSupportModulesInManaged (6ms)
 			SetLoadedEditorAssemblies (5ms)
 			RefreshPlugins (0ms)
 			BeforeProcessingInitializeOnLoad (1ms)
-			ProcessInitializeOnLoadAttributes (88ms)
-			ProcessInitializeOnLoadMethodAttributes (31ms)
+			ProcessInitializeOnLoadAttributes (91ms)
+			ProcessInitializeOnLoadMethodAttributes (33ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -115,55 +115,55 @@ Domain Reload Profiling: 369ms
 ========================================================================
 Worker process is ready to serve import requests
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.396 seconds
-Refreshing native plugins compatible for Editor in 2.04 ms, found 3 plugins.
+- Loaded All Assemblies, in  0.418 seconds
+Refreshing native plugins compatible for Editor in 2.05 ms, found 3 plugins.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.344 seconds
-Domain Reload Profiling: 739ms
-	BeginReloadAssembly (92ms)
+- Finished resetting the current domain, in  0.348 seconds
+Domain Reload Profiling: 764ms
+	BeginReloadAssembly (105ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
+		DisableScriptedObjects (3ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (13ms)
-	RebuildCommonClasses (25ms)
+		CreateAndSetChildDomain (14ms)
+	RebuildCommonClasses (21ms)
 	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (25ms)
-	LoadAllAssembliesAndSetupDomain (246ms)
-		LoadAssemblies (186ms)
+	initialDomainReloadingComplete (27ms)
+	LoadAllAssembliesAndSetupDomain (257ms)
+		LoadAssemblies (192ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (109ms)
-			TypeCache.Refresh (95ms)
-				TypeCache.ScanAssembly (86ms)
-			ScanForSourceGeneratedMonoScriptInfo (10ms)
+		AnalyzeDomain (115ms)
+			TypeCache.Refresh (97ms)
+				TypeCache.ScanAssembly (87ms)
+			ScanForSourceGeneratedMonoScriptInfo (14ms)
 			ResolveRequiredComponents (3ms)
-	FinalizeReload (345ms)
+	FinalizeReload (348ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (250ms)
+		SetupLoadedEditorAssemblies (252ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (3ms)
+			InitializePlatformSupportModulesInManaged (4ms)
 			SetLoadedEditorAssemblies (3ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (38ms)
+			BeforeProcessingInitializeOnLoad (41ms)
 			ProcessInitializeOnLoadAttributes (188ms)
-			ProcessInitializeOnLoadMethodAttributes (15ms)
-			AfterProcessingInitializeOnLoad (4ms)
+			ProcessInitializeOnLoadMethodAttributes (13ms)
+			AfterProcessingInitializeOnLoad (3ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
 		AwakeInstancesAfterBackupRestoration (5ms)
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
-Refreshing native plugins compatible for Editor in 3.01 ms, found 3 plugins.
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Refreshing native plugins compatible for Editor in 2.02 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Unloading 3460 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 51 unused Assets / (1.3 MB). Loaded Objects now: 3905.
-Memory consumption went from 153.4 MB to 152.1 MB.
-Total: 2.674000 ms (FindLiveObjects: 0.203400 ms CreateObjectMapping: 0.070500 ms MarkObjects: 2.108700 ms  DeleteObjects: 0.290700 ms)
+Unloading 51 unused Assets / (1.3 MB). Loaded Objects now: 3906.
+Memory consumption went from 153.6 MB to 152.3 MB.
+Total: 3.053900 ms (FindLiveObjects: 0.248100 ms CreateObjectMapping: 0.075900 ms MarkObjects: 2.417100 ms  DeleteObjects: 0.311400 ms)
 
 AssetImportParameters requested are different than current active one (requested -> active):
   custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
@@ -179,207 +179,262 @@ AssetImportParameters requested are different than current active one (requested
   custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
   custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
 ========================================================================
-Received Import Request.
-  Time since last request: 46888.385343 seconds.
-  path: Assets/Photon/MainGame/Materials/Ground.mat
-  artifactKey: Guid(44695b96a11b22e43bbde1807c7a17bd) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/Materials/Ground.mat using Guid(44695b96a11b22e43bbde1807c7a17bd) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd76acd3f18f73b05ebbea67886c3cbe0') in 0.075505 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 1
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.280 seconds
+Refreshing native plugins compatible for Editor in 2.14 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.482 seconds
+Domain Reload Profiling: 760ms
+	BeginReloadAssembly (95ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (21ms)
+	RebuildCommonClasses (18ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (142ms)
+		LoadAssemblies (173ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (15ms)
+			TypeCache.Refresh (6ms)
+				TypeCache.ScanAssembly (1ms)
+			ScanForSourceGeneratedMonoScriptInfo (4ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (482ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (225ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (40ms)
+			ProcessInitializeOnLoadAttributes (159ms)
+			ProcessInitializeOnLoadMethodAttributes (15ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (6ms)
+Refreshing native plugins compatible for Editor in 2.03 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3411 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 40 unused Assets / (1.3 MB). Loaded Objects now: 3910.
+Memory consumption went from 143.7 MB to 142.4 MB.
+Total: 1.656400 ms (FindLiveObjects: 0.146900 ms CreateObjectMapping: 0.040300 ms MarkObjects: 1.327800 ms  DeleteObjects: 0.140700 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 756ad292c208cfabdd7b50bc23989ffe -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
 ========================================================================
-Received Import Request.
-  Time since last request: 0.000021 seconds.
-  path: Assets/Photon/MainGame/Materials/Gun.mat
-  artifactKey: Guid(ae4aec296dd5b8b418be4088447bfa0b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/Materials/Gun.mat using Guid(ae4aec296dd5b8b418be4088447bfa0b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '876b8f50743f14f4e8a1a18c43711788') in 0.010487 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 1
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.266 seconds
+Refreshing native plugins compatible for Editor in 2.37 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.472 seconds
+Domain Reload Profiling: 736ms
+	BeginReloadAssembly (94ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (20ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (128ms)
+		LoadAssemblies (164ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (9ms)
+			TypeCache.Refresh (4ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (472ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (227ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (39ms)
+			ProcessInitializeOnLoadAttributes (164ms)
+			ProcessInitializeOnLoadMethodAttributes (13ms)
+			AfterProcessingInitializeOnLoad (5ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (6ms)
+Refreshing native plugins compatible for Editor in 2.83 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3411 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 40 unused Assets / (1.3 MB). Loaded Objects now: 3914.
+Memory consumption went from 145.6 MB to 144.4 MB.
+Total: 1.714300 ms (FindLiveObjects: 0.142800 ms CreateObjectMapping: 0.064000 ms MarkObjects: 1.367600 ms  DeleteObjects: 0.139300 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 756ad292c208cfabdd7b50bc23989ffe -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
 ========================================================================
-Received Import Request.
-  Time since last request: 11.907964 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_01_Damaged.png
-  artifactKey: Guid(5fe125a50a9fc5349b3d626a0fa0c4d8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_01_Damaged.png using Guid(5fe125a50a9fc5349b3d626a0fa0c4d8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '8bf5ea10a5208f3b480447d53af9ffa1') in 0.034710 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.283 seconds
+Refreshing native plugins compatible for Editor in 2.90 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.471 seconds
+Domain Reload Profiling: 753ms
+	BeginReloadAssembly (98ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (21ms)
+	RebuildCommonClasses (18ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (143ms)
+		LoadAssemblies (178ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (16ms)
+			TypeCache.Refresh (6ms)
+				TypeCache.ScanAssembly (1ms)
+			ScanForSourceGeneratedMonoScriptInfo (4ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (471ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (227ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (37ms)
+			ProcessInitializeOnLoadAttributes (167ms)
+			ProcessInitializeOnLoadMethodAttributes (13ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (5ms)
+Refreshing native plugins compatible for Editor in 2.36 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3411 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 40 unused Assets / (1.3 MB). Loaded Objects now: 3918.
+Memory consumption went from 147.6 MB to 146.3 MB.
+Total: 1.643700 ms (FindLiveObjects: 0.142200 ms CreateObjectMapping: 0.042300 ms MarkObjects: 1.312900 ms  DeleteObjects: 0.145500 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 756ad292c208cfabdd7b50bc23989ffe -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
 ========================================================================
-Received Import Request.
-  Time since last request: 0.000022 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_03_A.png
-  artifactKey: Guid(73914a722b634fe47a3af9593439440d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_03_A.png using Guid(73914a722b634fe47a3af9593439440d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '08cd6370530561eb483e996a0f99c703') in 0.042541 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000010 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_04.png
-  artifactKey: Guid(301b87aaa09bb8944bbf28684b194bba) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_04.png using Guid(301b87aaa09bb8944bbf28684b194bba) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '08a068d7781efab501acc2b601bae6ea') in 0.056361 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000017 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_03.png
-  artifactKey: Guid(f6f33d1e5a74e1b40a04a5a953c2a607) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_03.png using Guid(f6f33d1e5a74e1b40a04a5a953c2a607) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'b4c3b94a17653e1cc1df2225d65dac5a') in 0.028468 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000015 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_02.png
-  artifactKey: Guid(a196df5d78065b842a0fcbd6f59f2b75) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Plane_02.png using Guid(a196df5d78065b842a0fcbd6f59f2b75) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd9db9583c0bbb345b92223201dd8d3f3') in 0.013322 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000011 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_02_B.png
-  artifactKey: Guid(f0942f927fc89694fa0b877f844be664) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_02_B.png using Guid(f0942f927fc89694fa0b877f844be664) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'a81c55d22d7885036938ed6b26b91624') in 0.013460 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.522366 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_04_B.png
-  artifactKey: Guid(95ea9c35d710f1a4f9d664aa472ad042) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Texture_04_B.png using Guid(95ea9c35d710f1a4f9d664aa472ad042) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'bf200bac83c82d95de4b398443798cfa') in 0.014996 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.016771 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Vehicles_01_Damaged.png
-  artifactKey: Guid(4429eb1d9b2cf914abc67f2b83b761d7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Vehicles_01_Damaged.png using Guid(4429eb1d9b2cf914abc67f2b83b761d7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1432c83fcb0feef349010e9d53faf975') in 0.013364 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.008156 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Vehicles_03.png
-  artifactKey: Guid(7d399a5372b7e2546937d1214ac78599) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/PolygonBattleRoyale_Vehicles_03.png using Guid(7d399a5372b7e2546937d1214ac78599) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '43f8f027fb333df47fba6c1612a5b977') in 0.012436 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 3.327148 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_04.png
-  artifactKey: Guid(256c15a9c0a438042963bf9ffbaf0d75) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_04.png using Guid(256c15a9c0a438042963bf9ffbaf0d75) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0b2aef8f2b3994ebdd34232075b9d4f5') in 0.014392 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000011 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_06.png
-  artifactKey: Guid(bf7ef9a5002241b45a305a1b54fd37d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_06.png using Guid(bf7ef9a5002241b45a305a1b54fd37d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '41066bb48b3c80c2b755cf81954aabd9') in 0.019159 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000011 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_08.png
-  artifactKey: Guid(04fde7e468fd45446997927771bdcd00) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_08.png using Guid(04fde7e468fd45446997927771bdcd00) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '11f52dabf3ef823d6858696b8787c384') in 0.015937 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000012 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_10.png
-  artifactKey: Guid(fe571d365748ed648951757b24f2230b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_10.png using Guid(fe571d365748ed648951757b24f2230b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '315bf69fabc030d06776456e750eda01') in 0.018982 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000014 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_09.png
-  artifactKey: Guid(522c6cfd226d6bb4381da986bb02a2c1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Textures/Weapons/Wep_Skin_09.png using Guid(522c6cfd226d6bb4381da986bb02a2c1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'fe738f2fa6d0408f58b40c4c35db269c') in 0.030520 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 18.772712 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bat_01.prefab
-  artifactKey: Guid(27af943660497544a943e5dc2595eea7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bat_01.prefab using Guid(27af943660497544a943e5dc2595eea7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd2310d962d989d9d5606f2b0acfe2d24') in 0.022763 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 10
-========================================================================
-Received Import Request.
-  Time since last request: 0.000016 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Crosshair_04.prefab
-  artifactKey: Guid(58ac91c2327b1cb4992fcea350e226c4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Crosshair_04.prefab using Guid(58ac91c2327b1cb4992fcea350e226c4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3e1e0548ddeeccaa538b3506b1d2a87b') in 0.020559 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 10
-========================================================================
-Received Import Request.
-  Time since last request: 0.000014 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bullet_Ammo_Pile_01.prefab
-  artifactKey: Guid(115ce5ae47080404fa1d5d8549a2a2a5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bullet_Ammo_Pile_01.prefab using Guid(115ce5ae47080404fa1d5d8549a2a2a5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'f05bd267f748f3871848cdc26f67aa7d') in 0.012644 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 9
-========================================================================
-Received Import Request.
-  Time since last request: 0.000010 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bullet_Ammo_Box_01.prefab
-  artifactKey: Guid(d7ceda7b4977dfd49b6b551566265733) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Bullet_Ammo_Box_01.prefab using Guid(d7ceda7b4977dfd49b6b551566265733) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'f3f7a83fa661c2b73c369759bd04fe42') in 0.012786 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 10
-========================================================================
-Received Import Request.
-  Time since last request: 1.732818 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_MachineGun_01.prefab
-  artifactKey: Guid(e93050ee6a1feb949b8fdc9a97d295b1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_MachineGun_01.prefab using Guid(e93050ee6a1feb949b8fdc9a97d295b1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'ec23c1f9529cf96408511d235febba78') in 0.011078 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 49
-========================================================================
-Received Import Request.
-  Time since last request: 0.022910 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Pistol_Bullet_01.prefab
-  artifactKey: Guid(9643aebe3b164bc4cae610a164fe007a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Pistol_Bullet_01.prefab using Guid(9643aebe3b164bc4cae610a164fe007a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '06295055175af1db9810a008291e30f9') in 0.010067 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 9
-========================================================================
-Received Import Request.
-  Time since last request: 0.232148 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Rifle_Assault_02.prefab
-  artifactKey: Guid(f68f19ab55ee89d4bb00eaa083ab7849) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_Rifle_Assault_02.prefab using Guid(f68f19ab55ee89d4bb00eaa083ab7849) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '47cdd4e4d1f22c1d2217653aa211cf21') in 0.011125 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 34
-========================================================================
-Received Import Request.
-  Time since last request: 0.023796 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_RPG_Rocket_Active_01.prefab
-  artifactKey: Guid(109d2cf8b02cb1b498b03bb4b6ee117d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_RPG_Rocket_Active_01.prefab using Guid(109d2cf8b02cb1b498b03bb4b6ee117d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3f01a06e15432c51c51ef2267f690bfd') in 0.010061 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 9
-========================================================================
-Received Import Request.
-  Time since last request: 0.259043 seconds.
-  path: Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_SubMGun_01.prefab
-  artifactKey: Guid(6b7a5fffc38c176409283bbcc18eaa23) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Photon/MainGame/PolygonBattleRoyale/Prefabs/Weapons/SM_Wep_SubMGun_01.prefab using Guid(6b7a5fffc38c176409283bbcc18eaa23) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '80e139b4f9eb87421c6f2b7cea8c68cd') in 0.010242 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 24
-Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
-TcpMessagingSession - receive error: operation aborted. errorcode: 995, details: 스레드 종료 또는 응용 프로그램 요청 때문에 I/O 작업이 취소되었습니다.
-AssetImportWorker is now disconnected from the server
-Process exiting
-Exiting without the bug reporter. Application will terminate with return code 0
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.260 seconds
+Refreshing native plugins compatible for Editor in 2.19 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.483 seconds
+Domain Reload Profiling: 742ms
+	BeginReloadAssembly (89ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (19ms)
+	RebuildCommonClasses (17ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (129ms)
+		LoadAssemblies (162ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (12ms)
+			TypeCache.Refresh (5ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (483ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (230ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (40ms)
+			ProcessInitializeOnLoadAttributes (165ms)
+			ProcessInitializeOnLoadMethodAttributes (15ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (6ms)
+Refreshing native plugins compatible for Editor in 2.73 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3411 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 40 unused Assets / (1.3 MB). Loaded Objects now: 3922.
+Memory consumption went from 149.5 MB to 148.3 MB.
+Total: 1.887000 ms (FindLiveObjects: 0.148400 ms CreateObjectMapping: 0.043200 ms MarkObjects: 1.536600 ms  DeleteObjects: 0.157800 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 756ad292c208cfabdd7b50bc23989ffe -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 

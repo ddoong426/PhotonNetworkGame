@@ -54,6 +54,11 @@ public class PlayerController : MonoBehaviourPunCallbacks
         }
     }
 
+    private void Start()
+    {
+        InitializeAttackInfo();
+    }
+
     // 컴퓨터마다 프레임을 생성하는 성능이 다르기 때문에 Time.deltaTime으로 컴퓨터간의 같은 시간에 같은 횟수를 보장
     void Update()
     {
@@ -147,29 +152,73 @@ public class PlayerController : MonoBehaviourPunCallbacks
 
     #region Player Attack
     public GameObject bulletImpact; // 플레이어의 공격의 피격 효과 인스턴스
+    public float bulletAliveTime = 2f;
     public float shootDistance = 10f;
     public float fireCoolTime = 0.1f;
     private float fireCounter;
+    public bool isAutomatic;    // True일 때 연사 공격 가능. false일 때 단일 클릭으로 공격 가능
+
+    public Gun[] allGuns;
+    private int currentGunIndex = 0;
+    private MuzzleFlash currentMuzzle;
 
     private void PlayerAttack()
     {
+        CoolDownFunction();
+        SelectGun();
         InputAttack();
+    }
+
+    private void CoolDownFunction()
+    {
+        fireCounter -= Time.deltaTime;
+    }
+
+    private void SelectGun()    // 마우스 휠 버튼으로 1 ~ N 까지 등록된 무기를 변경 기능
+    {
+        if (Input.GetAxisRaw("Mouse ScrollWheel") > 0)
+        {
+            currentGunIndex++;
+
+            // 예외 사항
+            // 배열의 크기보다 큰 경우
+            if (currentGunIndex >= allGuns.Length)
+            {
+                currentGunIndex = 0;
+            }
+
+            SwitchGun();
+        }
+        else if (Input.GetAxisRaw("Mouse ScrollWheel") < 0)
+        {
+            currentGunIndex--;
+
+            // 예외 사항
+            if(currentGunIndex < 0)
+            {
+                currentGunIndex = allGuns.Length - 1;
+            }
+
+            SwitchGun();
+        }
     }
 
     private void InputAttack()
     {
-        fireCounter -= Time.deltaTime;
-
         if (Input.GetMouseButtonDown(0))
         {
             if (fireCounter <= 0)
-            Shoot();
+                Shoot();
         }
     }
 
     private void InitializeAttackInfo()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         fireCounter = fireCoolTime;
+        currentGunIndex = 0;
+        SwitchGun();
     }
 
     // 들여 쓰기를 ctrl + K + D
@@ -180,17 +229,34 @@ public class PlayerController : MonoBehaviourPunCallbacks
             // Raycast가 hit한 지점에 object가 생성된다.
             GameObject bulletObject = Instantiate(bulletImpact, hit.point + (hit.normal * 0.002f), Quaternion.LookRotation(hit.normal, Vector3.up));
 
+            // 공격할 때 Muzzle Effect 발생
+            currentMuzzle.gameObject.SetActive(true);
             // 일정 시간 후에 인스턴스한 오브젝트를 파괴한다.
-            Destroy(bulletObject, 0.5f);
+            Destroy(bulletObject, bulletAliveTime);
         }
-
-        // Debug.Log($"충돌한 오브젝트의 이름 {hit.collider.gameObject.name}");  // raycasthit에 의해 충돌한 지점에 collider가 있으면 반환해주는 코드
-        Debug.Log($"충돌한 지점의 Vector3를 반환한다 : {hit.point}");          // Raycast에 의해서 감지된 위치를 반환
-        Debug.Log($"카메라와 충돌한 지점 사이의 거리를 반환 : {hit.distance}");  // 두 벡터의 차이
-        Debug.Log($"충돌한 오브젝트의 법선(normal)을 반환 : {hit.normal}");  // cam- 충돌한 평면의 외적
 
         // 사격이 끝날 때, 사격 쿨타임을 리셋
         fireCounter = fireCoolTime;
+    }
+
+    private void SwitchGun()
+    {
+        // AllGuns 안에 있는 모든 오브젝트 비활성화.
+        foreach(var gun in allGuns)
+        {
+            gun.gameObject.SetActive(false);
+        }
+        // AllGuns[currentGunIndex] 해당하는 오브젝트 활성화.
+        allGuns[currentGunIndex].gameObject.SetActive(true);
+        // Gun을 매개 변수로 사용하는 Gun 정보 동기화 함수
+        SetGunAttribute(allGuns[currentGunIndex]);
+    }
+
+    private void SetGunAttribute(Gun gun)   // Data = Class (Class - Data) 파싱
+    {
+        fireCoolTime = gun.fireCoolTime;
+        isAutomatic = gun.isAutomatic;
+        currentMuzzle = gun.MuzzleFlash.GetComponent<MuzzleFlash>();
     }
     #endregion
 

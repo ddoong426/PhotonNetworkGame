@@ -373,7 +373,6 @@
 -analyzer:"C:/Program Files/Unity/Hub/Editor/2022.3.14f1/Editor/Data/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 "Assets/Photon/MainGame/Scripts/Gun.cs"
 "Assets/Photon/MainGame/Scripts/MuzzleFlash.cs"
-"Assets/Photon/MainGame/Scripts/PlayerUI.cs"
 "Assets/Photon/PhotonChat/Demos/Common/EventSystemSpawner.cs"
 "Assets/Photon/PhotonChat/Demos/Common/OnStartDelete.cs"
 "Assets/Photon/PhotonChat/Demos/Common/TextButtonTransition.cs"

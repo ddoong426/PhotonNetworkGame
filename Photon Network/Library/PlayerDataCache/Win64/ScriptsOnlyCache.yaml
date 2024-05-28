@@ -3,8 +3,11 @@ ScriptsOnlyBuild:
     Assembly-CSharp:
     - PlayerController
     Assembly-CSharp.dll:
+    - Gun
     - Launcher
+    - MuzzleFlash
     - PlayerController
+    - PlayerUI
     - RoomButtonInfo
     - SpawnPlayer
     PhotonUnityNetworking:
@@ -29,6 +32,22 @@ ScriptsOnlyBuild:
     - Photon.Pun.PhotonTransformView
     - Photon.Pun.PhotonView
     - Photon.Pun.ServerSettings
+    Unity.Postprocessing.Runtime.dll:
+    - UnityEngine.Rendering.PostProcessing.AmbientOcclusion
+    - UnityEngine.Rendering.PostProcessing.AutoExposure
+    - UnityEngine.Rendering.PostProcessing.Bloom
+    - UnityEngine.Rendering.PostProcessing.ChromaticAberration
+    - UnityEngine.Rendering.PostProcessing.ColorGrading
+    - UnityEngine.Rendering.PostProcessing.DepthOfField
+    - UnityEngine.Rendering.PostProcessing.Grain
+    - UnityEngine.Rendering.PostProcessing.LensDistortion
+    - UnityEngine.Rendering.PostProcessing.MotionBlur
+    - UnityEngine.Rendering.PostProcessing.PostProcessLayer
+    - UnityEngine.Rendering.PostProcessing.PostProcessProfile
+    - UnityEngine.Rendering.PostProcessing.PostProcessResources
+    - UnityEngine.Rendering.PostProcessing.PostProcessVolume
+    - UnityEngine.Rendering.PostProcessing.ScreenSpaceReflections
+    - UnityEngine.Rendering.PostProcessing.Vignette
     Unity.Rider.Editor.dll:
     - Packages.Rider.Editor.UnitTesting.CallbackData
     Unity.TextMeshPro:
@@ -71,13 +90,39 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.RectMask2D
     - UnityEngine.UI.ScrollRect
     - UnityEngine.UI.Scrollbar
+    - UnityEngine.UI.Slider
     - UnityEngine.UI.VerticalLayoutGroup
   serializedClasses:
+    Assembly-CSharp:
+    - WeaponSlot
     PhotonRealtime:
     - Photon.Realtime.AppSettings
     PhotonUnityNetworking:
     - Photon.Pun.PhotonAnimatorView/SynchronizedLayer
     - Photon.Pun.PhotonAnimatorView/SynchronizedParameter
+    Unity.Postprocessing.Runtime:
+    - UnityEngine.Rendering.PostProcessing.BoolParameter
+    - UnityEngine.Rendering.PostProcessing.ColorParameter
+    - UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing
+    - UnityEngine.Rendering.PostProcessing.FloatParameter
+    - UnityEngine.Rendering.PostProcessing.Fog
+    - UnityEngine.Rendering.PostProcessing.GradingModeParameter
+    - UnityEngine.Rendering.PostProcessing.HistogramMonitor
+    - UnityEngine.Rendering.PostProcessing.LightMeterMonitor
+    - UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer
+    - UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer/OverlaySettings
+    - UnityEngine.Rendering.PostProcessing.PostProcessResources/ComputeShaders
+    - UnityEngine.Rendering.PostProcessing.PostProcessResources/SMAALuts
+    - UnityEngine.Rendering.PostProcessing.PostProcessResources/Shaders
+    - UnityEngine.Rendering.PostProcessing.Spline
+    - UnityEngine.Rendering.PostProcessing.SplineParameter
+    - UnityEngine.Rendering.PostProcessing.SubpixelMorphologicalAntialiasing
+    - UnityEngine.Rendering.PostProcessing.TemporalAntialiasing
+    - UnityEngine.Rendering.PostProcessing.TextureParameter
+    - UnityEngine.Rendering.PostProcessing.TonemapperParameter
+    - UnityEngine.Rendering.PostProcessing.Vector4Parameter
+    - UnityEngine.Rendering.PostProcessing.VectorscopeMonitor
+    - UnityEngine.Rendering.PostProcessing.WaveformMonitor
     Unity.TextMeshPro:
     - TMPro.FaceInfo_Legacy
     - TMPro.FontAssetCreationSettings
@@ -122,6 +167,24 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
+    methodName: QuitGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: Send
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonSetNickName
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonLeaveRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonLeaveRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: Connect
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
     methodName: CreateRoomPanel
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
@@ -131,37 +194,19 @@ ScriptsOnlyBuild:
     methodName: CreateRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonJoinRandomRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
     methodName: ButtonReturnLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: Send
+    methodName: JoinLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: JoinLobby
+    methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: DisConnect
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonStartGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: QuitGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonSetNickName
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: Connect
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -208,83 +253,83 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1566}
+      Script: {instanceID: 1622}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1624}
     - Class: 114
-      Script: {instanceID: 1570}
+      Script: {instanceID: 1626}
     - Class: 114
-      Script: {instanceID: 1574}
+      Script: {instanceID: 1630}
     - Class: 114
-      Script: {instanceID: 1664}
+      Script: {instanceID: 1724}
     - Class: 114
-      Script: {instanceID: 1818}
+      Script: {instanceID: 1886}
     - Class: 114
-      Script: {instanceID: 2230}
+      Script: {instanceID: 2308}
     - Class: 114
-      Script: {instanceID: 2682}
+      Script: {instanceID: 2780}
     - Class: 114
-      Script: {instanceID: 2894}
+      Script: {instanceID: 2996}
     - Class: 114
-      Script: {instanceID: 3108}
+      Script: {instanceID: 3216}
     - Class: 114
-      Script: {instanceID: 3224}
+      Script: {instanceID: 3340}
     - Class: 114
-      Script: {instanceID: 3376}
+      Script: {instanceID: 3494}
     - Class: 114
-      Script: {instanceID: 3940}
+      Script: {instanceID: 3590}
     - Class: 114
-      Script: {instanceID: 3944}
+      Script: {instanceID: 4084}
     - Class: 114
-      Script: {instanceID: 3994}
+      Script: {instanceID: 4088}
     - Class: 114
-      Script: {instanceID: 4108}
+      Script: {instanceID: 4138}
     - Class: 114
-      Script: {instanceID: 4230}
+      Script: {instanceID: 4260}
     - Class: 114
-      Script: {instanceID: 4246}
+      Script: {instanceID: 4384}
     - Class: 114
-      Script: {instanceID: 4506}
+      Script: {instanceID: 4400}
     - Class: 114
-      Script: {instanceID: 5050}
+      Script: {instanceID: 4666}
     - Class: 114
-      Script: {instanceID: 5170}
+      Script: {instanceID: 5226}
     - Class: 114
-      Script: {instanceID: 5186}
+      Script: {instanceID: 5350}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 5366}
     - Class: 114
-      Script: {instanceID: 5588}
+      Script: {instanceID: 5424}
     - Class: 114
-      Script: {instanceID: 5630}
+      Script: {instanceID: 5780}
     - Class: 114
-      Script: {instanceID: 5818}
+      Script: {instanceID: 5826}
     - Class: 114
-      Script: {instanceID: 5968}
+      Script: {instanceID: 6018}
     - Class: 114
-      Script: {instanceID: 6290}
+      Script: {instanceID: 6172}
     - Class: 114
-      Script: {instanceID: 6298}
+      Script: {instanceID: 6496}
     - Class: 114
-      Script: {instanceID: 6300}
+      Script: {instanceID: 6504}
     - Class: 114
-      Script: {instanceID: 6720}
+      Script: {instanceID: 6508}
     - Class: 114
-      Script: {instanceID: 6888}
+      Script: {instanceID: 6932}
     - Class: 114
-      Script: {instanceID: 7002}
+      Script: {instanceID: 7102}
     - Class: 114
-      Script: {instanceID: 7400}
+      Script: {instanceID: 7220}
     - Class: 114
-      Script: {instanceID: 7404}
+      Script: {instanceID: 7636}
     - Class: 114
-      Script: {instanceID: 7752}
+      Script: {instanceID: 7640}
     - Class: 114
-      Script: {instanceID: 7876}
+      Script: {instanceID: 8002}
     - Class: 114
-      Script: {instanceID: 8174}
+      Script: {instanceID: 8128}
     - Class: 114
-      Script: {instanceID: 40648}
+      Script: {instanceID: 8430}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -340,29 +385,87 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 65
       Script: {instanceID: 0}
+    - Class: 72
+      Script: {instanceID: 0}
     - Class: 81
       Script: {instanceID: 0}
     - Class: 89
+      Script: {instanceID: 0}
+    - Class: 90
+      Script: {instanceID: 0}
+    - Class: 95
       Script: {instanceID: 0}
     - Class: 104
       Script: {instanceID: 0}
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 3108}
+      Script: {instanceID: 1630}
     - Class: 114
-      Script: {instanceID: 7752}
+      Script: {instanceID: 2534}
     - Class: 114
-      Script: {instanceID: 24318}
+      Script: {instanceID: 2780}
     - Class: 114
-      Script: {instanceID: 40648}
+      Script: {instanceID: 3216}
+    - Class: 114
+      Script: {instanceID: 3590}
+    - Class: 114
+      Script: {instanceID: 3784}
+    - Class: 114
+      Script: {instanceID: 4956}
+    - Class: 114
+      Script: {instanceID: 5108}
+    - Class: 114
+      Script: {instanceID: 5350}
+    - Class: 114
+      Script: {instanceID: 5424}
+    - Class: 114
+      Script: {instanceID: 6018}
+    - Class: 114
+      Script: {instanceID: 6046}
+    - Class: 114
+      Script: {instanceID: 6172}
+    - Class: 114
+      Script: {instanceID: 6496}
+    - Class: 114
+      Script: {instanceID: 7256}
+    - Class: 114
+      Script: {instanceID: 7616}
+    - Class: 114
+      Script: {instanceID: 7618}
+    - Class: 114
+      Script: {instanceID: 7918}
+    - Class: 114
+      Script: {instanceID: 8002}
+    - Class: 114
+      Script: {instanceID: 57170}
     - Class: 115
       Script: {instanceID: 0}
+    - Class: 124
+      Script: {instanceID: 0}
+    - Class: 128
+      Script: {instanceID: 0}
     - Class: 136
+      Script: {instanceID: 0}
+    - Class: 137
       Script: {instanceID: 0}
     - Class: 157
       Script: {instanceID: 0}
     - Class: 196
+      Script: {instanceID: 0}
+    - Class: 198
+      Script: {instanceID: 0}
+    - Class: 199
+      Script: {instanceID: 0}
+    - Class: 213
+      Script: {instanceID: 0}
+    - Class: 222
+      Script: {instanceID: 0}
+    - Class: 223
+      Script: {instanceID: 0}
+    - Class: 224
+      Script: {instanceID: 0}
+    - Class: 850595691
       Script: {instanceID: 0}
   scriptHashData:
   - hash:
@@ -437,6 +540,12 @@ ScriptsOnlyBuild:
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.SlotRacer.Utils
     className: BezierSpline
+  - hash:
+      serializedVersion: 2
+      Hash: 424074d3010ce4ec3d155fbdba52a3b3
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: Grain
   - hash:
       serializedVersion: 2
       Hash: 02a2a398b2e7fa043385bcf4c99f8f26
@@ -595,6 +704,12 @@ ScriptsOnlyBuild:
     className: PropertyListenerBase
   - hash:
       serializedVersion: 2
+      Hash: ff086b2fc4609f8b094e7c0435c6db0a
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessLayer
+  - hash:
+      serializedVersion: 2
       Hash: 52ca9ada4aed81c7a40b8ae0cf7b79cd
     assemblyName: PhotonUnityNetworking.Utilities
     namespaceName: Photon.Pun.UtilityScripts
@@ -689,6 +804,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: CoroutineRunner
+  - hash:
+      serializedVersion: 2
+      Hash: fe111e830148f07e5735ebe7620f752e
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: ChromaticAberration
   - hash:
       serializedVersion: 2
       Hash: 6ddf94363c6ce4b02d9fdd51290cb0f9
@@ -817,6 +938,12 @@ ScriptsOnlyBuild:
     className: UnityOnMouseDragMessageListener
   - hash:
       serializedVersion: 2
+      Hash: e9bfee93ebf3a7afacd9b5a36a892fc0
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: AutoExposure
+  - hash:
+      serializedVersion: 2
       Hash: d7c8092511063e0dae8106bfc8ed63dd
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
@@ -877,6 +1004,12 @@ ScriptsOnlyBuild:
     className: UnityOnSelectMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 4852efbf7ee864ceb73a61f19e98de89
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: PlayerController
+  - hash:
+      serializedVersion: 2
       Hash: 5b8b7230ad968399f6726aa1269dcdcb
     assemblyName: UnityEngine.TestRunner
     namespaceName: UnityEngine.TestTools.TestRunner.Callbacks
@@ -911,6 +1044,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.TextMeshPro
     namespaceName: TMPro
     className: TextMeshPro
+  - hash:
+      serializedVersion: 2
+      Hash: b462ce9b96d7f3f3a8a18557fbf44071
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: Bloom
   - hash:
       serializedVersion: 2
       Hash: b2d2a01a2a85d9ed12e80cb33a9a6044
@@ -983,6 +1122,12 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
     className: Mask
+  - hash:
+      serializedVersion: 2
+      Hash: 110aa327d5a5138dcfcbacb388ae0acc
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessEffectSettings
   - hash:
       serializedVersion: 2
       Hash: 32a1c2701dd12ad2fcaff3f496346fe8
@@ -1117,6 +1262,12 @@ ScriptsOnlyBuild:
     className: TMP_SubMeshUI
   - hash:
       serializedVersion: 2
+      Hash: 9f92e751d2286296361a1d06b9e90c1e
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: MotionBlur
+  - hash:
+      serializedVersion: 2
       Hash: ae6480b0c4dc2071d2580b8c7312a44b
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.Cockpit
@@ -1153,6 +1304,12 @@ ScriptsOnlyBuild:
     className: LoadLevelUIForm
   - hash:
       serializedVersion: 2
+      Hash: 80a72b656b55a7a1fc92e1a02151ea22
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: ScreenSpaceReflections
+  - hash:
+      serializedVersion: 2
       Hash: 2d74b1fefb4705bd1e733657623e6fb3
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.Cockpit
@@ -1181,6 +1338,12 @@ ScriptsOnlyBuild:
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: UnityStandardAssets.Characters.ThirdPerson.PunDemos
     className: ThirdPersonUserControl
+  - hash:
+      serializedVersion: 2
+      Hash: ffaaa6b08bc8a8928411e8e402432358
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessVolume
   - hash:
       serializedVersion: 2
       Hash: 96fca2e97d92dfc21b971fc8eaf8eac6
@@ -1219,6 +1382,12 @@ ScriptsOnlyBuild:
     className: GridLayoutGroup
   - hash:
       serializedVersion: 2
+      Hash: b6792907b61f32faaf3e23f55e750107
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessResources
+  - hash:
+      serializedVersion: 2
       Hash: 5f0ba524d783e2fff7d9cea3e39eec96
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.Procedural
@@ -1229,6 +1398,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: UnityOnEndDragMessageListener
+  - hash:
+      serializedVersion: 2
+      Hash: fb1867f193ee9a21db25f962d2d57e4d
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: AmbientOcclusion
   - hash:
       serializedVersion: 2
       Hash: db9b308769d19e1f9e161df0392c23ca
@@ -1351,6 +1526,18 @@ ScriptsOnlyBuild:
     className: TMP_FontAsset
   - hash:
       serializedVersion: 2
+      Hash: 4ea1bf258a208f00f70cf744bd7e56ce
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: Vignette
+  - hash:
+      serializedVersion: 2
+      Hash: c65fb8f721cc4462e7a642974c37d3c0
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: DepthOfField
+  - hash:
+      serializedVersion: 2
       Hash: befeb5ccaacdad7699de81c2103c5297
     assemblyName: PhotonUnityNetworking.Demos
     namespaceName: Photon.Pun.Demo.Cockpit
@@ -1469,6 +1656,12 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
     className: CanvasScaler
+  - hash:
+      serializedVersion: 2
+      Hash: 6d86133a521f1e32b1b395e844de8ed2
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: MuzzleFlash
   - hash:
       serializedVersion: 2
       Hash: ef38c1407dba8c1f5d69f5db61a694fe
@@ -1759,6 +1952,12 @@ ScriptsOnlyBuild:
     className: CountOfRoomsProperty
   - hash:
       serializedVersion: 2
+      Hash: 99e2376f629dffe99d32b2ad24f247f0
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: SpawnPlayer
+  - hash:
+      serializedVersion: 2
       Hash: 830c3b545f6e6ee60a4cebab90516f2c
     assemblyName: UnityEngine.TestRunner
     namespaceName: UnityEngine.TestTools.TestRunner.Callbacks
@@ -1867,6 +2066,24 @@ ScriptsOnlyBuild:
     className: AsteroidsGameManager
   - hash:
       serializedVersion: 2
+      Hash: 2fd42819c69acefd80a2bbcd49cbe8cf
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessProfile
+  - hash:
+      serializedVersion: 2
+      Hash: f633de9fbdef210fd9f38d991f904a90
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: Gun
+  - hash:
+      serializedVersion: 2
+      Hash: 429ce0b58f9d2275bbc4ed740bee78ec
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: PostProcessDebug
+  - hash:
+      serializedVersion: 2
       Hash: 4ef140d9924442a0dcb230f08b681d38
     assemblyName: PhotonUnityNetworking
     namespaceName: Photon.Pun
@@ -1927,6 +2144,12 @@ ScriptsOnlyBuild:
     className: UnityOnMouseOverMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 0237607a3a697cf130c195c13cb63a88
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: ColorGrading
+  - hash:
+      serializedVersion: 2
       Hash: 2c583ad0ac85d03e8700dd05fdcb46cb
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
@@ -1949,6 +2172,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.State
     namespaceName: Unity.VisualScripting
     className: StateMachine
+  - hash:
+      serializedVersion: 2
+      Hash: fb91b0f531b5adecb53c856ab1c2f0aa
+    assemblyName: Unity.Postprocessing.Runtime
+    namespaceName: UnityEngine.Rendering.PostProcessing
+    className: LensDistortion
   - hash:
       serializedVersion: 2
       Hash: 429e659c846601e123ebde9292440c3d
@@ -2083,16 +2312,10 @@ ScriptsOnlyBuild:
     className: UnityOnSliderValueChangedMessageListener
   - hash:
       serializedVersion: 2
-      Hash: 99e2376f629dffe99d32b2ad24f247f0
+      Hash: b56325d3e872691ed95b745e43c77714
     assemblyName: Assembly-CSharp
     namespaceName: 
-    className: SpawnPlayer
-  - hash:
-      serializedVersion: 2
-      Hash: c51cf33ad7e97a0e576d5c11a6bc6efe
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: PlayerController
+    className: PlayerUI
   platform: 19
   scenePathNames:
   - Assets/Photon/Scenes/Photon Lobby.unity

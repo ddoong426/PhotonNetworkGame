@@ -158,9 +158,16 @@ public class PlayerController : MonoBehaviourPunCallbacks
     private float fireCounter;
     public bool isAutomatic;    // True일 때 연사 공격 가능. false일 때 단일 클릭으로 공격 가능
 
+    [Header("오버히트 시스템")]
+    public float maxHeat = 10f, heatCount, heatPerShot;      // 열기를 저장하는 변수
+    public float coolRate, overHeatCoolRate;    // 열기를 식히기 위한 변수
+    private bool overHeated = false;    // maxHeat에 도달하면 true, heatCount <= 0 이 되면 다시 false
+
     public Gun[] allGuns;
     private int currentGunIndex = 0;
     private MuzzleFlash currentMuzzle;
+
+    public PlayerUI playerUI;
 
     private void PlayerAttack()
     {
@@ -172,6 +179,35 @@ public class PlayerController : MonoBehaviourPunCallbacks
     private void CoolDownFunction()
     {
         fireCounter -= Time.deltaTime;
+        OverHeatedCoolDown();
+    }
+
+    // Update마다, 현재 HeatCount를 계산해서, OverHeat인지 판별하는 함수
+    private void OverHeatedCoolDown()
+    {
+        // 현재 상태가 OverHeat 상태
+        if (overHeated)
+        {
+            heatCount -= overHeatCoolRate * Time.deltaTime;
+
+            if (heatCount <= 0)
+            {
+                heatCount = 0;
+                overHeated = false;
+                // UI에서 OverHeat 표시를 해제
+                playerUI.overHeatTextObject.SetActive(false);
+            }
+        }
+        // 아닐 때
+        else
+        {
+            heatCount -= coolRate * Time.deltaTime;
+
+            if (heatCount <= 0)
+                heatCount = 0;
+        }
+
+        playerUI.currentWeaponSlider.value = heatCount;
     }
 
     private void SelectGun()    // 마우스 휠 버튼으로 1 ~ N 까지 등록된 무기를 변경 기능
@@ -188,6 +224,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
             }
 
             SwitchGun();
+            playerUI.SetWeaponSlot(currentGunIndex);
         }
         else if (Input.GetAxisRaw("Mouse ScrollWheel") < 0)
         {
@@ -200,12 +237,37 @@ public class PlayerController : MonoBehaviourPunCallbacks
             }
 
             SwitchGun();
+            playerUI.SetWeaponSlot(currentGunIndex);
         }
+
+        // 키보드 숫자 입력으로 무기 변경하기
+
+        // 키보드의 숫자를 입력 받는다.
+
+        // Todo : allGuns 배열을 데이터로 처리하는 기능이 구현 안됨
+        for (int i = 0; i < allGuns.Length; i++)
+        {
+            if (Input.GetKeyDown((i + 1).ToString()))
+            {
+                currentGunIndex = i;
+                SwitchGun();
+                playerUI.SetWeaponSlot(currentGunIndex);
+                // break;
+            }
+        }
+
+        // 입력 받은 숫자를 allGuns 배열의 Gun 데이터로 변환한다.
     }
 
     private void InputAttack()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !isAutomatic && !overHeated)
+        {
+            if (fireCounter <= 0)
+                Shoot();
+        }
+
+        if (Input.GetMouseButton(0) && isAutomatic && !overHeated)    // Mouse Up되기 전 까지 계속
         {
             if (fireCounter <= 0)
                 Shoot();
@@ -237,6 +299,23 @@ public class PlayerController : MonoBehaviourPunCallbacks
 
         // 사격이 끝날 때, 사격 쿨타임을 리셋
         fireCounter = fireCoolTime;
+        // OverHeat값을 계산해주는 함수
+        ShootHeatSystem();
+    }
+
+    private void ShootHeatSystem()
+    {
+        heatCount += heatPerShot;
+
+        if (heatCount > maxHeat)
+        {
+            heatCount = maxHeat;
+            overHeated = true;
+            // 오버히트 ui 활성화
+            playerUI.overHeatTextObject.SetActive(true);
+        }
+
+        playerUI.currentWeaponSlider.value = heatCount;
     }
 
     private void SwitchGun()
@@ -257,6 +336,10 @@ public class PlayerController : MonoBehaviourPunCallbacks
         fireCoolTime = gun.fireCoolTime;
         isAutomatic = gun.isAutomatic;
         currentMuzzle = gun.MuzzleFlash.GetComponent<MuzzleFlash>();
+        heatPerShot = gun.heatPerShot;
+
+
+        playerUI.currentWeaponSlider.maxValue = maxHeat;
     }
     #endregion
 

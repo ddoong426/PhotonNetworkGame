@@ -10,10 +10,12 @@ public enum GunType
 
 public class Gun : MonoBehaviour
 {
-    public GunType type;
+    private GunType type;
+    private float maxHeat;
 
     public bool isAutomatic;
     public float fireCoolTime;
     public GameObject MuzzleFlash;
     public float heatPerShot;
+    public float shootDistance;
 }

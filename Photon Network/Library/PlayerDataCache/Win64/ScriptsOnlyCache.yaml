@@ -1,10 +1,14 @@
 ScriptsOnlyBuild:
   usedScripts:
     Assembly-CSharp:
+    - Gun
+    - MuzzleFlash
     - PlayerController
+    - PlayerUI
     Assembly-CSharp.dll:
     - Gun
     - Launcher
+    - MatchManager
     - MuzzleFlash
     - PlayerController
     - PlayerUI
@@ -32,22 +36,16 @@ ScriptsOnlyBuild:
     - Photon.Pun.PhotonTransformView
     - Photon.Pun.PhotonView
     - Photon.Pun.ServerSettings
+    Unity.Postprocessing.Runtime:
+    - UnityEngine.Rendering.PostProcessing.PostProcessLayer
+    - UnityEngine.Rendering.PostProcessing.PostProcessResources
     Unity.Postprocessing.Runtime.dll:
-    - UnityEngine.Rendering.PostProcessing.AmbientOcclusion
-    - UnityEngine.Rendering.PostProcessing.AutoExposure
     - UnityEngine.Rendering.PostProcessing.Bloom
-    - UnityEngine.Rendering.PostProcessing.ChromaticAberration
     - UnityEngine.Rendering.PostProcessing.ColorGrading
-    - UnityEngine.Rendering.PostProcessing.DepthOfField
-    - UnityEngine.Rendering.PostProcessing.Grain
-    - UnityEngine.Rendering.PostProcessing.LensDistortion
-    - UnityEngine.Rendering.PostProcessing.MotionBlur
     - UnityEngine.Rendering.PostProcessing.PostProcessLayer
     - UnityEngine.Rendering.PostProcessing.PostProcessProfile
     - UnityEngine.Rendering.PostProcessing.PostProcessResources
     - UnityEngine.Rendering.PostProcessing.PostProcessVolume
-    - UnityEngine.Rendering.PostProcessing.ScreenSpaceReflections
-    - UnityEngine.Rendering.PostProcessing.Vignette
     Unity.Rider.Editor.dll:
     - Packages.Rider.Editor.UnitTesting.CallbackData
     Unity.TextMeshPro:
@@ -55,6 +53,7 @@ ScriptsOnlyBuild:
     - TMPro.TMP_Settings
     - TMPro.TMP_SpriteAsset
     - TMPro.TMP_StyleSheet
+    - TMPro.TextMeshProUGUI
     Unity.TextMeshPro.dll:
     - TMPro.TMP_FontAsset
     - TMPro.TMP_InputField
@@ -73,6 +72,7 @@ ScriptsOnlyBuild:
     - UnityEditor.TestTools.TestRunner.TestListCacheData
     - UnityEditor.TestTools.TestRunner.TestRun.TestJobDataHolder
     UnityEngine.UI:
+    - UnityEngine.UI.CanvasScaler
     - UnityEngine.UI.Image
     - UnityEngine.UI.Shadow
     - UnityEngine.UI.Slider
@@ -167,25 +167,31 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: QuitGame
+    methodName: Connect
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: Send
+    methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonSetNickName
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
+    methodName: JoinLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: Connect
+    methodName: Send
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: CreateRoomPanel
+    methodName: QuitGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonReturnLobby
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonStartGame
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: OpenRoomBroswer
@@ -194,19 +200,13 @@ ScriptsOnlyBuild:
     methodName: CreateRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonReturnLobby
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: JoinLobby
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonJoinRandomRoom
+    methodName: CreateRoomPanel
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: DisConnect
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonStartGame
+    methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -236,6 +236,8 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 65
       Script: {instanceID: 0}
+    - Class: 72
+      Script: {instanceID: 0}
     - Class: 74
       Script: {instanceID: 0}
     - Class: 81
@@ -259,53 +261,59 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 1626}
     - Class: 114
-      Script: {instanceID: 1630}
+      Script: {instanceID: 1628}
     - Class: 114
-      Script: {instanceID: 1724}
+      Script: {instanceID: 1632}
     - Class: 114
-      Script: {instanceID: 1886}
+      Script: {instanceID: 1726}
     - Class: 114
-      Script: {instanceID: 2308}
+      Script: {instanceID: 1888}
     - Class: 114
-      Script: {instanceID: 2780}
+      Script: {instanceID: 2310}
     - Class: 114
-      Script: {instanceID: 2996}
+      Script: {instanceID: 2536}
     - Class: 114
-      Script: {instanceID: 3216}
+      Script: {instanceID: 2782}
     - Class: 114
-      Script: {instanceID: 3340}
+      Script: {instanceID: 2998}
     - Class: 114
-      Script: {instanceID: 3494}
+      Script: {instanceID: 3218}
     - Class: 114
-      Script: {instanceID: 3590}
+      Script: {instanceID: 3342}
     - Class: 114
-      Script: {instanceID: 4084}
+      Script: {instanceID: 3496}
     - Class: 114
-      Script: {instanceID: 4088}
+      Script: {instanceID: 3592}
     - Class: 114
-      Script: {instanceID: 4138}
+      Script: {instanceID: 4086}
     - Class: 114
-      Script: {instanceID: 4260}
+      Script: {instanceID: 4090}
     - Class: 114
-      Script: {instanceID: 4384}
+      Script: {instanceID: 4140}
     - Class: 114
-      Script: {instanceID: 4400}
+      Script: {instanceID: 4262}
     - Class: 114
-      Script: {instanceID: 4666}
+      Script: {instanceID: 4386}
     - Class: 114
-      Script: {instanceID: 5226}
+      Script: {instanceID: 4402}
     - Class: 114
-      Script: {instanceID: 5350}
+      Script: {instanceID: 4668}
     - Class: 114
-      Script: {instanceID: 5366}
+      Script: {instanceID: 5110}
     - Class: 114
-      Script: {instanceID: 5424}
+      Script: {instanceID: 5228}
     - Class: 114
-      Script: {instanceID: 5780}
+      Script: {instanceID: 5352}
     - Class: 114
-      Script: {instanceID: 5826}
+      Script: {instanceID: 5368}
     - Class: 114
-      Script: {instanceID: 6018}
+      Script: {instanceID: 5426}
+    - Class: 114
+      Script: {instanceID: 5782}
+    - Class: 114
+      Script: {instanceID: 5828}
+    - Class: 114
+      Script: {instanceID: 6046}
     - Class: 114
       Script: {instanceID: 6172}
     - Class: 114
@@ -321,6 +329,8 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 7220}
     - Class: 114
+      Script: {instanceID: 7618}
+    - Class: 114
       Script: {instanceID: 7636}
     - Class: 114
       Script: {instanceID: 7640}
@@ -329,7 +339,9 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 8128}
     - Class: 114
-      Script: {instanceID: 8430}
+      Script: {instanceID: 8182}
+    - Class: 114
+      Script: {instanceID: 8434}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -400,27 +412,27 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1630}
+      Script: {instanceID: 1626}
     - Class: 114
-      Script: {instanceID: 2534}
+      Script: {instanceID: 1632}
     - Class: 114
-      Script: {instanceID: 2780}
+      Script: {instanceID: 2536}
     - Class: 114
-      Script: {instanceID: 3216}
+      Script: {instanceID: 2782}
     - Class: 114
-      Script: {instanceID: 3590}
+      Script: {instanceID: 3218}
     - Class: 114
-      Script: {instanceID: 3784}
+      Script: {instanceID: 3592}
     - Class: 114
-      Script: {instanceID: 4956}
+      Script: {instanceID: 3786}
     - Class: 114
-      Script: {instanceID: 5108}
+      Script: {instanceID: 4958}
     - Class: 114
-      Script: {instanceID: 5350}
+      Script: {instanceID: 5110}
     - Class: 114
-      Script: {instanceID: 5424}
+      Script: {instanceID: 5352}
     - Class: 114
-      Script: {instanceID: 6018}
+      Script: {instanceID: 5426}
     - Class: 114
       Script: {instanceID: 6046}
     - Class: 114
@@ -438,7 +450,9 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {instanceID: 8002}
     - Class: 114
-      Script: {instanceID: 57170}
+      Script: {instanceID: 8182}
+    - Class: 114
+      Script: {instanceID: 8186}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 124
@@ -465,6 +479,8 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 224
       Script: {instanceID: 0}
+    - Class: 258
+      Script: {instanceID: 0}
     - Class: 850595691
       Script: {instanceID: 0}
   scriptHashData:
@@ -480,6 +496,12 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
     className: Button
+  - hash:
+      serializedVersion: 2
+      Hash: 540882762544409cc4530e60db00e951
+    assemblyName: UnityEngine.UI
+    namespaceName: UnityEngine.UI
+    className: CanvasScaler
   - hash:
       serializedVersion: 2
       Hash: 8dff8e9853297d341afa0c11f9091b59
@@ -1652,12 +1674,6 @@ ScriptsOnlyBuild:
     className: InfosPanelPlaceholder
   - hash:
       serializedVersion: 2
-      Hash: 540882762544409cc4530e60db00e951
-    assemblyName: UnityEngine.UI
-    namespaceName: UnityEngine.UI
-    className: CanvasScaler
-  - hash:
-      serializedVersion: 2
       Hash: 6d86133a521f1e32b1b395e844de8ed2
     assemblyName: Assembly-CSharp
     namespaceName: 
@@ -1952,7 +1968,7 @@ ScriptsOnlyBuild:
     className: CountOfRoomsProperty
   - hash:
       serializedVersion: 2
-      Hash: 99e2376f629dffe99d32b2ad24f247f0
+      Hash: 380a8c1e38458be3f31e1641852b1f99
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: SpawnPlayer
@@ -2072,7 +2088,7 @@ ScriptsOnlyBuild:
     className: PostProcessProfile
   - hash:
       serializedVersion: 2
-      Hash: f633de9fbdef210fd9f38d991f904a90
+      Hash: 077b008f6c0420042a886043e271195b
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: Gun
@@ -2222,6 +2238,18 @@ ScriptsOnlyBuild:
     className: ServerSettings
   - hash:
       serializedVersion: 2
+      Hash: b56325d3e872691ed95b745e43c77714
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: PlayerUI
+  - hash:
+      serializedVersion: 2
+      Hash: 773b44631713ccff9fefee99f1ad9f80
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: MatchManager
+  - hash:
+      serializedVersion: 2
       Hash: b57935dcd4d222219ee12cc0948328f8
     assemblyName: PhotonUnityNetworking.Utilities
     namespaceName: Photon.Pun.UtilityScripts
@@ -2310,12 +2338,6 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: UnityOnSliderValueChangedMessageListener
-  - hash:
-      serializedVersion: 2
-      Hash: b56325d3e872691ed95b745e43c77714
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: PlayerUI
   platform: 19
   scenePathNames:
   - Assets/Photon/Scenes/Photon Lobby.unity

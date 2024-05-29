@@ -297,10 +297,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -762,7 +762,7 @@ MonoBehaviour:
     m_Bits: 128
   groundCheckDistance: 0.01
   isGrounded: 0
-  HiddenObject: {fileID: 0}
+  HiddenObject: {fileID: 4977447055892372624}
   bulletImpact: {fileID: 6659114456484891454, guid: 41f9e035b6d22a74eb87d5a2a64f2c9e, type: 3}
   bulletAliveTime: 2
   shootDistance: 10
@@ -2300,11 +2300,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a10d80f9667ec348b786bd68deede95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
   isAutomatic: 0
   fireCoolTime: 0.25
   MuzzleFlash: {fileID: 607304591357247751}
   heatPerShot: 1.5
+  shootDistance: 10
 --- !u!4 &2049778260972479589 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 94d92f057ca27234aa28b52a90ef44e1, type: 3}
@@ -2394,11 +2394,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a10d80f9667ec348b786bd68deede95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
   isAutomatic: 1
   fireCoolTime: 0.12
   MuzzleFlash: {fileID: 9036569239184296875}
   heatPerShot: 2
+  shootDistance: 50
 --- !u!4 &4196131603371001250 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3b7c14d870fdc314f8060a632c4fa82b, type: 3}
@@ -2418,7 +2418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1278689708014708, guid: 86fbce35c5d130147bc5b953dbf3059c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4370289213991616, guid: 86fbce35c5d130147bc5b953dbf3059c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2465,6 +2465,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86fbce35c5d130147bc5b953dbf3059c, type: 3}
+--- !u!1 &4977447055892372624 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1278689708014708, guid: 86fbce35c5d130147bc5b953dbf3059c, type: 3}
+  m_PrefabInstance: {fileID: 4978724233612206308}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4978867439635778084 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4370289213991616, guid: 86fbce35c5d130147bc5b953dbf3059c, type: 3}
@@ -2554,11 +2559,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a10d80f9667ec348b786bd68deede95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
   isAutomatic: 1
   fireCoolTime: 0.08
   MuzzleFlash: {fileID: 5827718449359232732}
   heatPerShot: 1
+  shootDistance: 20
 --- !u!4 &6779730096903205506 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9e59f9b1a08e3ab4e8348bab9eacb697, type: 3}

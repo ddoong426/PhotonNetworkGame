@@ -49,8 +49,12 @@ public class PlayerController : MonoBehaviourPunCallbacks
         if (!photonView.IsMine) // 내 플레이어가 아니면 카메라를 비활성화
         {
             cam.gameObject.SetActive(false);
+            playerUI.gameObject.SetActive(false);
+        }
+        else
+        {
             if (HiddenObject != null)
-                HiddenObject.layer = 0;
+                HiddenObject.gameObject.SetActive(false);
         }
     }
 
@@ -264,13 +268,13 @@ public class PlayerController : MonoBehaviourPunCallbacks
         if (Input.GetMouseButtonDown(0) && !isAutomatic && !overHeated)
         {
             if (fireCounter <= 0)
-                Shoot();
+                photonView.RPC(nameof(ShootRPC), RpcTarget.All);
         }
 
         if (Input.GetMouseButton(0) && isAutomatic && !overHeated)    // Mouse Up되기 전 까지 계속
         {
             if (fireCounter <= 0)
-                Shoot();
+                photonView.RPC(nameof(ShootRPC), RpcTarget.All);
         }
     }
 
@@ -284,23 +288,34 @@ public class PlayerController : MonoBehaviourPunCallbacks
     }
 
     // 들여 쓰기를 ctrl + K + D
-    private void Shoot()
+    [PunRPC]
+    private void ShootRPC()
     {
         if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, shootDistance))
         {
+            // Tag를 이용해서 Player Tag 대상에게 Effect발생. 공격을 받았음. 함수
+            if (hit.collider.CompareTag("Player") && !hit.collider.GetComponent<PhotonView>().IsMine)
+                TakeDamage(hit.collider.GetComponent<PhotonView>().name, 10);
+
             // Raycast가 hit한 지점에 object가 생성된다.
             GameObject bulletObject = Instantiate(bulletImpact, hit.point + (hit.normal * 0.002f), Quaternion.LookRotation(hit.normal, Vector3.up));
 
-            // 공격할 때 Muzzle Effect 발생
-            currentMuzzle.gameObject.SetActive(true);
             // 일정 시간 후에 인스턴스한 오브젝트를 파괴한다.
             Destroy(bulletObject, bulletAliveTime);
         }
 
+        // 공격할 때 Muzzle Effect 발생
+        currentMuzzle.gameObject.SetActive(true);
         // 사격이 끝날 때, 사격 쿨타임을 리셋
         fireCounter = fireCoolTime;
         // OverHeat값을 계산해주는 함수
         ShootHeatSystem();
+    }
+
+    private void TakeDamage(string name, int damage)
+    {
+        // 디버그로 받은 데미지 출력
+        Debug.Log($"데미지 입은 대상 : {name}이 {damage} 피해를 입음");
     }
 
     private void ShootHeatSystem()
@@ -337,6 +352,7 @@ public class PlayerController : MonoBehaviourPunCallbacks
         isAutomatic = gun.isAutomatic;
         currentMuzzle = gun.MuzzleFlash.GetComponent<MuzzleFlash>();
         heatPerShot = gun.heatPerShot;
+        shootDistance = gun.shootDistance;
 
 
         playerUI.currentWeaponSlider.maxValue = maxHeat;

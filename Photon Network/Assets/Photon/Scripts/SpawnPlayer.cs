@@ -6,8 +6,8 @@ using Photon.Pun;
 public class SpawnPlayer : MonoBehaviour
 {
     public GameObject playerPrefab; // 게임에 사용될 플레이어 프리팹
-
-    public Transform spawnPosition;
+    public Transform[] spawnPositions;
+    private GameObject player;      // 플레이어가 생성, 파괴될 때 사용할 변수 저장
 
     void Start()
     {
@@ -17,6 +17,13 @@ public class SpawnPlayer : MonoBehaviour
         }
     }
 
+    private Transform GetSpawnPosition()
+    {
+        int randomIndex = Random.Range(0, spawnPositions.Length);
+
+        return spawnPositions[randomIndex];
+    }
+
     public void Spawn() // Project에 있는 에셋을 Load하는 프리팹 인스턴스화 방식
     {
         // 네트워크에서는 아래 함수는 작동을 하지 않음.
@@ -24,6 +31,6 @@ public class SpawnPlayer : MonoBehaviour
 
         // 네트워크 오브젝트 인스턴스화
         // 조건 : 생성할 playerPrefab의 컴포넌트에 photonView를 소유하고 있어야 한다.
-        PhotonNetwork.Instantiate(playerPrefab.name, spawnPosition.position, Quaternion.identity);
+        player = PhotonNetwork.Instantiate(playerPrefab.name, GetSpawnPosition().position, Quaternion.identity);
     }
 }

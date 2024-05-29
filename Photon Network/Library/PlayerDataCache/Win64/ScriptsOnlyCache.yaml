@@ -167,13 +167,10 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
+    methodName: ButtonStartGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
     methodName: Connect
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonJoinRandomRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonSetNickName
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: JoinLobby
@@ -182,31 +179,34 @@ ScriptsOnlyBuild:
     methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: Send
+    methodName: OpenRoomBroswer
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonSetNickName
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: QuitGame
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonReturnLobby
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonStartGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: OpenRoomBroswer
+    methodName: ButtonLeaveRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: CreateRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: CreateRoomPanel
+    methodName: ButtonReturnLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: DisConnect
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
+    methodName: Send
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: CreateRoomPanel
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -1026,7 +1026,7 @@ ScriptsOnlyBuild:
     className: UnityOnSelectMessageListener
   - hash:
       serializedVersion: 2
-      Hash: 4852efbf7ee864ceb73a61f19e98de89
+      Hash: eaf11e08589f07e3f2a83a1019af761b
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: PlayerController
@@ -1968,7 +1968,7 @@ ScriptsOnlyBuild:
     className: CountOfRoomsProperty
   - hash:
       serializedVersion: 2
-      Hash: 380a8c1e38458be3f31e1641852b1f99
+      Hash: ca205542d9bd610d8b7aaf695c94a105
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: SpawnPlayer
@@ -2238,7 +2238,7 @@ ScriptsOnlyBuild:
     className: ServerSettings
   - hash:
       serializedVersion: 2
-      Hash: b56325d3e872691ed95b745e43c77714
+      Hash: 321d30a181da502bc003ec87af7aa77b
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: PlayerUI

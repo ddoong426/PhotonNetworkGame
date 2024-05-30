@@ -18,4 +18,6 @@ public class Gun : MonoBehaviour
     public GameObject MuzzleFlash;
     public float heatPerShot;
     public float shootDistance;
+
+    public int gunPower;
 }

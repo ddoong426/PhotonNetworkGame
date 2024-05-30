@@ -52211,30 +52211,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 147568134327030031, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: c6d37ec23991bf54494733727d327161, type: 2}
-    - target: {fileID: 147568134327030031, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 7154151115503606279, guid: c6d37ec23991bf54494733727d327161, type: 2}
-    - target: {fileID: 147568134327030031, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 634801923849105974, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 634801923849105974, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 634801923849105974, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3308787691177487791, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
       propertyPath: m_Name
       value: Player
@@ -52242,10 +52218,6 @@ PrefabInstance:
     - target: {fileID: 3308787691177487791, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
       propertyPath: m_IsActive
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3455852221607096350, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5157465255532546502, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -52285,14 +52257,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5157465255532546502, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6308035779520943230, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6308035779520943230, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}
-      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6772143343191755427, guid: e1f7811a179cd8c46bb572b5a524ced7, type: 3}

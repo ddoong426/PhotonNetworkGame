@@ -33,6 +33,7 @@ ScriptsOnlyBuild:
     PhotonUnityNetworking.Editor.dll:
     - Photon.Pun.PunSceneSettings
     PhotonUnityNetworking.dll:
+    - Photon.Pun.PhotonAnimatorView
     - Photon.Pun.PhotonTransformView
     - Photon.Pun.PhotonView
     - Photon.Pun.ServerSettings
@@ -64,8 +65,10 @@ ScriptsOnlyBuild:
     UnityEditor.Graphs.dll:
     - UnityEditor.Graphs.AnimationBlendTree.Graph
     - UnityEditor.Graphs.AnimationBlendTree.GraphGUI
+    - UnityEditor.Graphs.AnimationStateMachine.AnyStateNode
     - UnityEditor.Graphs.AnimationStateMachine.Graph
     - UnityEditor.Graphs.AnimationStateMachine.GraphGUI
+    - UnityEditor.Graphs.AnimationStateMachine.StateNode
     - UnityEditor.Graphs.AnimatorControllerTool
     UnityEditor.TestRunner.dll:
     - UnityEditor.TestTools.TestRunner.Api.CallbacksHolder
@@ -167,28 +170,22 @@ ScriptsOnlyBuild:
   methodsToPreserve:
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonStartGame
+    methodName: ButtonJoinRandomRoom
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: Connect
+    methodName: CreateRoomPanel
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: JoinLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: ButtonLeaveRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: OpenRoomBroswer
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonSetNickName
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
-    methodName: ButtonJoinRandomRoom
-  - assembly: Assembly-CSharp
-    fullTypeName: Launcher
     methodName: QuitGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: DisConnect
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: Connect
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: ButtonLeaveRoom
@@ -200,13 +197,19 @@ ScriptsOnlyBuild:
     methodName: ButtonReturnLobby
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: DisConnect
+    methodName: ButtonSetNickName
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: OpenRoomBroswer
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
     methodName: Send
   - assembly: Assembly-CSharp
     fullTypeName: Launcher
-    methodName: CreateRoomPanel
+    methodName: ButtonLeaveRoom
+  - assembly: Assembly-CSharp
+    fullTypeName: Launcher
+    methodName: ButtonStartGame
   - assembly: Assembly-CSharp
     fullTypeName: RoomButtonInfo
     methodName: ButtonOpenRoom
@@ -399,11 +402,15 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 72
       Script: {instanceID: 0}
+    - Class: 74
+      Script: {instanceID: 0}
     - Class: 81
       Script: {instanceID: 0}
     - Class: 89
       Script: {instanceID: 0}
     - Class: 90
+      Script: {instanceID: 0}
+    - Class: 91
       Script: {instanceID: 0}
     - Class: 95
       Script: {instanceID: 0}
@@ -439,6 +446,8 @@ ScriptsOnlyBuild:
       Script: {instanceID: 6172}
     - Class: 114
       Script: {instanceID: 6496}
+    - Class: 114
+      Script: {instanceID: 6504}
     - Class: 114
       Script: {instanceID: 7256}
     - Class: 114
@@ -1026,7 +1035,7 @@ ScriptsOnlyBuild:
     className: UnityOnSelectMessageListener
   - hash:
       serializedVersion: 2
-      Hash: eaf11e08589f07e3f2a83a1019af761b
+      Hash: 48e7d54140db85daca42626b3e6e2908
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: PlayerController
@@ -2088,7 +2097,7 @@ ScriptsOnlyBuild:
     className: PostProcessProfile
   - hash:
       serializedVersion: 2
-      Hash: 077b008f6c0420042a886043e271195b
+      Hash: 733ea5a30363f067687e0914663486ba
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: Gun
@@ -2238,7 +2247,7 @@ ScriptsOnlyBuild:
     className: ServerSettings
   - hash:
       serializedVersion: 2
-      Hash: 321d30a181da502bc003ec87af7aa77b
+      Hash: 4d704e77aed0395e727ca4b2a011ac24
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: PlayerUI
